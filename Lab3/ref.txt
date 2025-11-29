@@ -1,0 +1,47 @@
+create database fest;
+use fest;
+create table Participants(
+SRN CHAR(13) PRIMARY KEY,
+name VARCHAR(80) NOT NULL,
+department VARCHAR(50),
+semester INT,
+gender VARCHAR(10) NOT NULL
+);
+describe participants;
+create table Visitors(
+SRN CHAR(13) NOT NULL,
+Name VARCHAR(80) NOT NULL,
+age INT NOT NULL,
+gender VARCHAR(10) NOT NULL,
+PRIMARY KEY (SRN, Name),
+FOREIGN KEY (SRN) REFERENCES Participants(SRN)
+);
+desc Visitors;
+create table Fest(
+Fest_ID INT PRIMARY KEY,
+Fest_name VARCHAR(150) NOT NULL,
+Year INT NOT NULL,
+Head_teamID INT
+);
+desc Fest;
+create table Teams(
+Team_ID INT PRIMARY KEY,
+Team_name VARCHAR(100) NOT NULL,
+Team_type VARCHAR(50) NOT NULL,
+FestID INT NOT NULL,
+FOREIGN KEY (FestID) REFERENCES Fest(Fest_ID)
+);
+desc Teams;
+ALTER TABLE Fest
+ADD FOREIGN KEY (Head_teamID) REFERENCES Teams(Team_ID);
+create table Members(
+Mem_ID INT PRIMARY KEY,
+Mem_name VARCHAR(100) NOT NULL,
+DOB DATE NOT NULL,
+super_MemID INT,
+TeamID INT NOT NULL,
+FOREIGN KEY (TeamID) REFERENCES Teams(Team_ID)
+);
+ALTER TABLE Members
+ADD FOREIGN KEY (super_MemID) REFERENCES Members(Mem_ID);
+desc Members;

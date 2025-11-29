@@ -1,0 +1,27 @@
+> show databases;
+> create database schooldb;
+> use schooldb;
+> create table student (studentid int primary key,
+    name varchar(50),
+    age int,
+    gender enum('male', 'female'),
+    city varchar(50)
+  );
+> show tables;
+> desc student;
+> insert into student (studentid, name, age, gender, city) values (1, 'student1', 18, 'male', 'bangalore');
+> select * from students;
+> update student set age=22 where studentid=1;
+> create table staff(
+    staff_id int primary key,
+    staff_name varchar(50),
+    gender char(1),
+    bio text,
+    birthdate date,
+    hiretime time,
+    status enum('active', 'inactive'),
+    phone_number int,
+    email varchar(50) unique
+  );
+> alter table staff modify phone_number bigint;
+> insert into staff values(1, 'staff1', 'M', 'Teaches DBMS and Postgres', '2002-05-14', '09:30:00', 'Active', 99000094532, 'staff1@school.edu');

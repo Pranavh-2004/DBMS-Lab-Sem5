@@ -1,0 +1,11 @@
+-- Init path
+export PATH="/usr/local/mysql/bin:$PATH"
+
+-- With root privileges
+mysql -u root --system-command="on" -p
+
+-- Without root privileges
+mysql -u root -p
+
+-- To load a sql file
+SOURCE /path/to/your/file.sql;

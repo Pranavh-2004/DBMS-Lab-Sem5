@@ -1,0 +1,213 @@
+mysql> CREATE DATABASE assignment_sept4;
+Query OK, 1 row affected (0.007 sec)
+
+mysql> USE assignment_sept4
+Database changed
+
+mysql> CREATE TABLE department (
+    -> DepartmentID INT PRIMARY KEY,
+    -> DepartmentName VARCHAR(100) UNIQUE
+    -> );
+Query OK, 0 rows affected (0.018 sec)
+
+mysql> INSERT INTO department values
+    -> (101, 'Computer Science'),
+    -> (102, 'Electronics'),
+    -> (103, 'Mechanical');
+Query OK, 3 rows affected (0.013 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> CREATE TABLE student (
+    -> StudentID INT PRIMARY KEY,
+    -> Name VARCHAR(50),
+    -> DepartmentID INT,
+    -> FOREIGN KEY (DepartmentID) REFERENCES department(DepartmentID)
+    -> );
+Query OK, 0 rows affected (0.020 sec)
+
+mysql> INSERT INTO student values
+    -> (1, 'Alice', 101),
+    -> (2, 'Bob', 102),
+    -> (3, 'Charlie', 101),
+    -> (4, 'David', 103),
+    -> (5, 'Eva', NULL);
+Query OK, 5 rows affected (0.003 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> DESC student;
++--------------+-------------+------+-----+---------+-------+
+| Field        | Type        | Null | Key | Default | Extra |
++--------------+-------------+------+-----+---------+-------+
+| StudentID    | int         | NO   | PRI | NULL    |       |
+| Name         | varchar(50) | YES  |     | NULL    |       |
+| DepartmentID | int         | YES  | MUL | NULL    |       |
++--------------+-------------+------+-----+---------+-------+
+3 rows in set (0.011 sec)
+
+mysql> CREATE TABLE course (
+    -> CourseID INT PRIMARY KEY,
+    -> CourseName VARCHAR(100) UNIQUE,
+    -> DepartmentID INT,
+    -> FOREIGN KEY (DepartmentID) REFERENCES department(DepartmentID)
+    -> );
+Query OK, 0 rows affected (0.019 sec)
+
+mysql> DESC course;
++--------------+--------------+------+-----+---------+-------+
+| Field        | Type         | Null | Key | Default | Extra |
++--------------+--------------+------+-----+---------+-------+
+| CourseID     | int          | NO   | PRI | NULL    |       |
+| CourseName   | varchar(100) | YES  | UNI | NULL    |       |
+| DepartmentID | int          | YES  | MUL | NULL    |       |
++--------------+--------------+------+-----+---------+-------+
+3 rows in set (0.003 sec)
+
+mysql> INSERT INTO course values
+    -> (201, 'DBMS', 101),
+    -> (202, 'Networks', 102),
+    -> (203, 'Thermodynamics', 103),
+    -> (204, 'AI', 101);
+Query OK, 4 rows affected (0.006 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+mysql> DESC course;
++--------------+--------------+------+-----+---------+-------+
+| Field        | Type         | Null | Key | Default | Extra |
++--------------+--------------+------+-----+---------+-------+
+| CourseID     | int          | NO   | PRI | NULL    |       |
+| CourseName   | varchar(100) | YES  | UNI | NULL    |       |
+| DepartmentID | int          | YES  | MUL | NULL    |       |
++--------------+--------------+------+-----+---------+-------+
+3 rows in set (0.002 sec)
+
+mysql> CREATE TABLE enrollment (
+    -> EnrollmentID INT PRIMARY KEY,
+    -> StudentID INT,
+    -> CourseID INT,
+    -> Grade ENUM('A', 'B', 'C', 'D', 'E', 'F'),
+    -> FOREIGN KEY (StudentID) REFERENCES student(StudentID),
+    -> FOREIGN KEY (CourseID) REFERENCES course(CourseID)
+    -> );
+Query OK, 0 rows affected (0.023 sec)
+
+mysql> DESC enrollment;
++--------------+-------------------------------+------+-----+---------+-------+
+| Field        | Type                          | Null | Key | Default | Extra |
++--------------+-------------------------------+------+-----+---------+-------+
+| EnrollmentID | int                           | NO   | PRI | NULL    |       |
+| StudentID    | int                           | YES  | MUL | NULL    |       |
+| CourseID     | int                           | YES  | MUL | NULL    |       |
+| Grade        | enum('A','B','C','D','E','F') | YES  |     | NULL    |       |
++--------------+-------------------------------+------+-----+---------+-------+
+4 rows in set (0.003 sec)
+
+mysql> INSERT INTO enrollment values 
+    -> (301, 1, 201, 'A'),
+    -> (302, 2, 202, 'B'),
+    -> (303, 3, 201, 'A'),
+    -> (304, 3, 204, 'B'),
+    -> (305, 4, 203, 'C');
+Query OK, 5 rows affected (0.005 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> DESC enrollment;
++--------------+-------------------------------+------+-----+---------+-------+
+| Field        | Type                          | Null | Key | Default | Extra |
++--------------+-------------------------------+------+-----+---------+-------+
+| EnrollmentID | int                           | NO   | PRI | NULL    |       |
+| StudentID    | int                           | YES  | MUL | NULL    |       |
+| CourseID     | int                           | YES  | MUL | NULL    |       |
+| Grade        | enum('A','B','C','D','E','F') | YES  |     | NULL    |       |
++--------------+-------------------------------+------+-----+---------+-------+
+4 rows in set (0.002 sec)
+
+-- Questions
+
+mysql> DESC department;
++----------------+--------------+------+-----+---------+-------+
+| Field          | Type         | Null | Key | Default | Extra |
++----------------+--------------+------+-----+---------+-------+
+| DepartmentID   | int          | NO   | PRI | NULL    |       |
+| DepartmentName | varchar(100) | YES  | UNI | NULL    |       |
++----------------+--------------+------+-----+---------+-------+
+2 rows in set (0.005 sec)
+
+mysql> SELECT s.Name, d.DepartmentName
+    -> FROM student s
+    -> NATURAL JOIN department d;
++---------+------------------+
+| Name    | DepartmentName   |
++---------+------------------+
+| Alice   | Computer Science |
+| Charlie | Computer Science |
+| Bob     | Electronics      |
+| David   | Mechanical       |
++---------+------------------+
+4 rows in set (0.002 sec)
+
+mysql> DESC department;
++----------------+--------------+------+-----+---------+-------+
+| Field          | Type         | Null | Key | Default | Extra |
++----------------+--------------+------+-----+---------+-------+
+| DepartmentID   | int          | NO   | PRI | NULL    |       |
+| DepartmentName | varchar(100) | YES  | UNI | NULL    |       |
++----------------+--------------+------+-----+---------+-------+
+2 rows in set (0.003 sec)
+
+mysql> DESC course;
++--------------+--------------+------+-----+---------+-------+
+| Field        | Type         | Null | Key | Default | Extra |
++--------------+--------------+------+-----+---------+-------+
+| CourseID     | int          | NO   | PRI | NULL    |       |
+| CourseName   | varchar(100) | YES  | UNI | NULL    |       |
+| DepartmentID | int          | YES  | MUL | NULL    |       |
++--------------+--------------+------+-----+---------+-------+
+3 rows in set (0.003 sec)
+
+mysql> SELECT c.CourseName, d.DepartmentName
+    -> FROM course c
+    -> INNER JOIN department d;
++----------------+------------------+
+| CourseName     | DepartmentName   |
++----------------+------------------+
+| AI             | Mechanical       |
+| AI             | Electronics      |
+| AI             | Computer Science |
+| DBMS           | Mechanical       |
+| DBMS           | Electronics      |
+| DBMS           | Computer Science |
+| Networks       | Mechanical       |
+| Networks       | Electronics      |
+| Networks       | Computer Science |
+| Thermodynamics | Mechanical       |
+| Thermodynamics | Electronics      |
+| Thermodynamics | Computer Science |
++----------------+------------------+
+12 rows in set (0.001 sec)
+
+mysql> SELECT c.CourseName, d.DepartmentName
+    -> FROM course c
+    -> NATURAL JOIN department d;
++----------------+------------------+
+| CourseName     | DepartmentName   |
++----------------+------------------+
+| DBMS           | Computer Science |
+| AI             | Computer Science |
+| Networks       | Electronics      |
+| Thermodynamics | Mechanical       |
++----------------+------------------+
+4 rows in set (0.001 sec)
+
+mysql> SELECT c.CourseName, d.DepartmentName
+    -> FROM course c
+    -> INNER JOIN department d WHERE c.DepartmentID = d.DepartmentID;
++----------------+------------------+
+| CourseName     | DepartmentName   |
++----------------+------------------+
+| DBMS           | Computer Science |
+| AI             | Computer Science |
+| Networks       | Electronics      |
+| Thermodynamics | Mechanical       |
++----------------+------------------+
+4 rows in set (0.002 sec)
+

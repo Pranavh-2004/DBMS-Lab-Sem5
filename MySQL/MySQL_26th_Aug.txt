@@ -1,0 +1,126 @@
+mysql> create database college;
+Query OK, 1 row affected (0.033 sec)
+
+mysql> use college
+Database changed
+
+mysql> create table department(
+    -> deptid int primary key,
+    -> deptname varchar(50) unique
+    -> );
+Query OK, 0 rows affected (0.056 sec)
+
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| college            |
+| information_schema |
+| mysql              |
+| performance_schema |
+| sys                |
++--------------------+
+5 rows in set (0.023 sec)
+
+mysql>  insert into department values(1,'CSE'),(2,'EEE'),(3,'ECE');
+Query OK, 3 rows affected (0.016 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> select * from department;
++--------+----------+
+| deptid | deptname |
++--------+----------+
+|      1 | CSE      |
+|      3 | ECE      |
+|      2 | EEE      |
++--------+----------+
+3 rows in set (0.000 sec)
+
+mysql> create table student(
+    -> sid int primary key,
+    -> age int check(age>=20),
+    -> name varchar(50) not null,
+    -> phoneno bigint unique,
+    -> section varchar(50) default 'Eng',
+    -> deptid int,
+    -> foreign key(deptid)references department(deptid)
+    -> );
+Query OK, 0 rows affected (0.023 sec)
+
+mysql> desc student;
++---------+-------------+------+-----+---------+-------+
+| Field   | Type        | Null | Key | Default | Extra |
++---------+-------------+------+-----+---------+-------+
+| sid     | int         | NO   | PRI | NULL    |       |
+| age     | int         | YES  |     | NULL    |       |
+| name    | varchar(50) | NO   |     | NULL    |       |
+| phoneno | bigint      | YES  | UNI | NULL    |       |
+| section | varchar(50) | YES  |     | Eng     |       |
+| deptid  | int         | YES  | MUL | NULL    |       |
++---------+-------------+------+-----+---------+-------+
+6 rows in set (0.011 sec)
+
+mysql> desc department;
++----------+-------------+------+-----+---------+-------+
+| Field    | Type        | Null | Key | Default | Extra |
++----------+-------------+------+-----+---------+-------+
+| deptid   | int         | NO   | PRI | NULL    |       |
+| deptname | varchar(50) | YES  | UNI | NULL    |       |
++----------+-------------+------+-----+---------+-------+
+2 rows in set (0.006 sec)
+
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| college            |
+| information_schema |
+| mysql              |
+| performance_schema |
+| sys                |
++--------------------+
+5 rows in set (0.001 sec)
+
+mysql> desc student;
++---------+-------------+------+-----+---------+-------+
+| Field   | Type        | Null | Key | Default | Extra |
++---------+-------------+------+-----+---------+-------+
+| sid     | int         | NO   | PRI | NULL    |       |
+| age     | int         | YES  |     | NULL    |       |
+| name    | varchar(50) | NO   |     | NULL    |       |
+| phoneno | bigint      | YES  | UNI | NULL    |       |
+| section | varchar(50) | YES  |     | Eng     |       |
+| deptid  | int         | YES  | MUL | NULL    |       |
++---------+-------------+------+-----+---------+-------+
+6 rows in set (0.002 sec)
+
+mysql> alter table student add email varchar(50) unique;
+Query OK, 0 rows affected (0.030 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> desc student;
++---------+-------------+------+-----+---------+-------+
+| Field   | Type        | Null | Key | Default | Extra |
++---------+-------------+------+-----+---------+-------+
+| sid     | int         | NO   | PRI | NULL    |       |
+| age     | int         | YES  |     | NULL    |       |
+| name    | varchar(50) | NO   |     | NULL    |       |
+| phoneno | bigint      | YES  | UNI | NULL    |       |
+| section | varchar(50) | YES  |     | Eng     |       |
+| deptid  | int         | YES  | MUL | NULL    |       |
+| email   | varchar(50) | YES  | UNI | NULL    |       |
++---------+-------------+------+-----+---------+-------+
+7 rows in set (0.004 sec)
+
+mysql> insert into student values(101,23,'deep',6590812345,'a',1,'deep@gmail.com'),(102,22,'nihal',543216789,'a',2,'n@gmail.com');
+Query OK, 2 rows affected (0.001 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+mysql> select * from student;
++-----+------+-------+------------+---------+--------+----------------+
+| sid | age  | name  | phoneno    | section | deptid | email          |
++-----+------+-------+------------+---------+--------+----------------+
+| 101 |   23 | deep  | 6590812345 | a       |      1 | deep@gmail.com |
+| 102 |   22 | nihal |  543216789 | a       |      2 | n@gmail.com    |
++-----+------+-------+------------+---------+--------+----------------+
+2 rows in set (0.001 sec)

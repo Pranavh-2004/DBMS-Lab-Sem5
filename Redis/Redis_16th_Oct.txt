@@ -1,0 +1,139 @@
+pranavhemanth@Pranavs-MacBook-Pro-M3 ~ %redis-server
+53254:C 16 Oct 2025 11:51:53.047 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+53254:C 16 Oct 2025 11:51:53.047 * Redis version=8.2.2, bits=64, commit=00000000, modified=1, pid=53254, just started
+53254:C 16 Oct 2025 11:51:53.047 # Warning: no config file specified, using the default config. In order to specify a config file use redis-server /path/to/redis.conf
+53254:M 16 Oct 2025 11:51:53.048 * Increased maximum number of open files to 10032 (it was originally set to 256).
+53254:M 16 Oct 2025 11:51:53.048 * monotonic clock: POSIX clock_gettime
+                _._                                                  
+           _.-``__ ''-._                                             
+      _.-``    `.  `_.  ''-._           Redis Open Source            
+  .-`` .-```.  ```\/    _.,_ ''-._      8.2.2 (00000000/1) 64 bit
+ (    '      ,       .-`  | `,    )     Running in standalone mode
+ |`-._`-...-` __...-.``-._|'` _.-'|     Port: 6379
+ |    `-._   `._    /     _.-'    |     PID: 53254
+  `-._    `-._  `-./  _.-'    _.-'                                   
+ |`-._`-._    `-.__.-'    _.-'_.-'|                                  
+ |    `-._`-._        _.-'_.-'    |           https://redis.io       
+  `-._    `-._`-.__.-'_.-'    _.-'                                   
+ |`-._`-._    `-.__.-'    _.-'_.-'|                                  
+ |    `-._`-._        _.-'_.-'    |                                  
+  `-._    `-._`-.__.-'_.-'    _.-'                                   
+      `-._    `-.__.-'    _.-'                                       
+          `-._        _.-'                                           
+              `-.__.-'                                               
+
+53254:M 16 Oct 2025 11:51:53.049 # WARNING: The TCP backlog setting of 511 cannot be enforced because kern.ipc.somaxconn is set to the lower value of 128.
+53254:M 16 Oct 2025 11:51:53.050 * Server initialized
+53254:M 16 Oct 2025 11:51:53.050 * Loading RDB produced by version 8.2.2
+53254:M 16 Oct 2025 11:51:53.050 * RDB age 83394 seconds
+53254:M 16 Oct 2025 11:51:53.050 * RDB memory usage when created 0.77 Mb
+53254:M 16 Oct 2025 11:51:53.050 * Done loading RDB, keys loaded: 0, keys expired: 0.
+53254:M 16 Oct 2025 11:51:53.050 * DB loaded from disk: 0.000 seconds
+53254:M 16 Oct 2025 11:51:53.050 * Ready to accept connections tcp
+
+-- Commands:
+
+Last login: Thu Oct 16 11:51:47 on ttys007
+pranavhemanth@Pranavs-MacBook-Pro-M3 ~ %redis-cli
+127.0.0.1:6379> SET company "TechCorp"
+OK
+127.0.0.1:6379> get company
+"TechCorp"
+127.0.0.1:6379> get user
+(nil)
+127.0.0.1:6379> SET company "OpenAI"
+OK
+127.0.0.1:6379> APPEND company " Labs"
+(integer) 11
+127.0.0.1:6379> get company
+"OpenAI Labs"
+127.0.0.1:6379> 
+
+127.0.0.1:6379> SET visitors 10
+OK
+127.0.0.1:6379> INCR visitors
+(integer) 11
+127.0.0.1:6379> DECR visitors
+(integer) 10
+127.0.0.1:6379> INCRBY visitors 5
+(integer) 15
+127.0.0.1:6379> 
+
+127.0.0.1:6379> LPUSH tasks "task1" "task2"
+(integer) 2
+127.0.0.1:6379> RPUSH tasks "task3"
+(integer) 3
+127.0.0.1:6379> LRANGE tasks 0 -1
+1) "task2"
+2) "task1"
+3) "task3"
+127.0.0.1:6379> 
+
+127.0.0.1:6379> LPOP tasks
+"task2"
+127.0.0.1:6379> RPOP tasks
+"task3"
+127.0.0.1:6379> 
+
+127.0.0.1:6379> SADD fruits "apple" "banana" "apple" "orange"
+(integer) 3
+127.0.0.1:6379> SMEMBERS fruits
+1) "apple"
+2) "banana"
+3) "orange"
+127.0.0.1:6379> 
+
+127.0.0.1:6379> SISMEMBER fruits "apple"
+(integer) 1
+127.0.0.1:6379> SISMEMBER fruits "grape"
+(integer) 0
+127.0.0.1:6379> 
+
+127.0.0.1:6379> SADD set1 "a" "b" "c"
+(integer) 3
+127.0.0.1:6379> SADD set2 "b" "c" "d"
+(integer) 3
+127.0.0.1:6379> SUNION set1 set2
+1) "d"
+2) "a"
+3) "c"
+4) "b"
+127.0.0.1:6379> SINTER set1 set2
+1) "b"
+2) "c"
+127.0.0.1:6379> SDIFF set1 set2
+1) "a"
+127.0.0.1:6379> 
+
+127.0.0.1:6379> HSET user:100 name "Alice" age 25 city "Delhi"
+(integer) 3
+127.0.0.1:6379> HGETALL user:100
+1) "name"
+2) "Alice"
+3) "age"
+4) "25"
+5) "city"
+6) "Delhi"
+127.0.0.1:6379> HGET user:100 name
+"Alice"
+127.0.0.1:6379> HINCRBY user:100 age 1
+(integer) 26
+127.0.0.1:6379> 
+
+127.0.0.1:6379> ZADD leaderboard 100 "Alice" 200 "Bob" 150 "Carol"
+(integer) 3
+127.0.0.1:6379> ZRANGE leaderboard 0 -1 WITHSCORES
+1) "Alice"
+2) "100"
+3) "Carol"
+4) "150"
+5) "Bob"
+6) "200"
+127.0.0.1:6379>
+
+53254:M 16 Oct 2025 11:51:53.050 * Ready to accept connections tcp ^C53254:signal-handler (1760597670) Received SIGINT scheduling shutdown...
+53254:M 16 Oct 2025 12:24:30.994 * User requested shutdown...
+53254:M 16 Oct 2025 12:24:30.994 * Saving the final RDB snapshot before exiting.
+53254:M 16 Oct 2025 12:24:31.003 * DB saved on disk
+53254:M 16 Oct 2025 12:24:31.004 # Redis is now ready to exit, bye bye...
+pranavhemanth@Pranavs-MacBook-Pro-M3 ~ %

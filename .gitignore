@@ -1,0 +1,154 @@
+# Database Files
+*.db
+*.sqlite
+*.sqlite3
+*.rdb
+dump.rdb
+
+# MySQL
+*.ibd
+*.frm
+*.opt
+*.MYD
+*.MYI
+*.sdi
+mysql-bin.*
+
+# PostgreSQL
+*.log
+*.pid
+*.conf
+postmaster.opts
+
+# Redis
+*.rdb
+*.aof
+appendonly.aof
+
+# Neo4j
+*.db/
+graph.db/
+data/
+logs/
+
+# Backup Files
+*.backup
+*.bak
+*.sql.gz
+*.dump
+*_backup.*
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environment
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+.venv/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+*/.ipynb_checkpoints/*
+*.ipynb_checkpoints
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+*.code-workspace
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+logs/
+*.out
+
+# Environment Variables
+.env
+.env.local
+.env.*.local
+*.env
+
+# Temporary Files
+tmp/
+temp/
+*.tmp
+*.temp
+*.cache
+
+# OS Files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# Compressed Files (unless needed for submission)
+*.zip
+*.tar.gz
+*.rar
+*.7z
+
+# Personal Notes (optional - uncomment if needed)
+# notes.txt
+# TODO.txt
+# scratch.*
+
+# Database Credentials (IMPORTANT - never commit these)
+*credentials*
+*password*
+*secret*
+config/database.yml
+config/secrets.yml
+
+# Large Data Files
+*.csv.gz
+*.json.gz
+large_dataset.*
+
+# Node modules (if using any JS tools)
+node_modules/
+package-lock.json
+yarn.lock
+
+# Docker
+.dockerignore
+docker-compose.override.yml
+
+# Compiled files
+*.class
+*.dll
+*.exe
+*.o
+*.so

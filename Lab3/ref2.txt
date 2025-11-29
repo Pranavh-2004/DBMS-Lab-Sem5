@@ -1,0 +1,113 @@
+-- FEST table
+CREATE TABLE Fest (
+    fest_id INT PRIMARY KEY,
+    fest_name VARCHAR(100) NOT NULL,
+    year YEAR NOT NULL,
+    head_team_id INT
+);
+
+-- TEAMS table
+CREATE TABLE Teams (
+    team_id INT PRIMARY KEY,
+    team_name VARCHAR(100) NOT NULL,
+    team_type ENUM('MNG', 'ORG') DEFAULT 'ORG',
+    fest_id INT,
+    FOREIGN KEY (fest_id) REFERENCES Fest(fest_id)
+);
+
+-- MEMBERS table
+CREATE TABLE Members (
+    mem_id INT PRIMARY KEY,
+    mem_name VARCHAR(100) NOT NULL,
+    dob DATE,
+    super_mem_id INT,
+    team_id INT NOT NULL,
+    FOREIGN KEY (super_mem_id) REFERENCES Members(mem_id),
+    FOREIGN KEY (team_id) REFERENCES Teams(team_id)
+);
+
+-- EVENT table
+CREATE TABLE Event (
+    event_id INT PRIMARY KEY,
+    event_name VARCHAR(100) NOT NULL,
+    building VARCHAR(50),
+    floor VARCHAR(20),
+    room_no VARCHAR(20),
+    price DECIMAL(10,2) CHECK (price <= 1500),
+    team_id INT NOT NULL,
+    FOREIGN KEY (team_id) REFERENCES Teams(team_id)
+);
+
+-- EVENT_CONDUCTION table
+CREATE TABLE Event_conduction (
+    event_id INT,
+    date_of_conduction DATE,
+    PRIMARY KEY (event_id, date_of_conduction),
+    FOREIGN KEY (event_id) REFERENCES Event(event_id) ON DELETE CASCADE
+);
+
+-- PARTICIPANTS table
+CREATE TABLE Participants (
+    SRN VARCHAR(20) PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    department VARCHAR(50),
+    semester INT,
+    gender CHAR(1)
+);
+
+-- VISITORS table
+CREATE TABLE Visitors (
+    visitor_id INT PRIMARY KEY,
+    SRN VARCHAR(20),
+    name VARCHAR(100) NOT NULL,
+    age INT,
+    gender CHAR(1),
+    FOREIGN KEY (SRN) REFERENCES Participants(SRN)
+);
+
+-- REGISTRATION table
+CREATE TABLE Registration (
+    registration_id INT,
+    event_id INT,
+    SRN VARCHAR(20),
+    PRIMARY KEY (registration_id, event_id, SRN),
+    FOREIGN KEY (event_id) REFERENCES Event(event_id) ON DELETE CASCADE,
+    FOREIGN KEY (SRN) REFERENCES Participants(SRN)
+);
+
+-- STALL table
+CREATE TABLE Stall (
+    stall_id INT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    fest_id INT,
+    FOREIGN KEY (fest_id) REFERENCES Fest(fest_id)
+);
+
+-- ITEM table
+CREATE TABLE Item (
+    item_name VARCHAR(100) PRIMARY KEY,
+    Type ENUM('Veg','Non-Veg')
+);
+
+-- STALL_ITEMS table
+CREATE TABLE Stall_items (
+    stall_id INT,
+    item_name VARCHAR(100),
+    price_per_unit DECIMAL(10,2),
+    total_quantity INT,
+    PRIMARY KEY (stall_id, item_name),
+    FOREIGN KEY (stall_id) REFERENCES Stall(stall_id),
+    FOREIGN KEY (item_name) REFERENCES Item(item_name)
+);
+
+-- PURCHASED table
+CREATE TABLE Purchased (
+    purchase_id INT PRIMARY KEY,
+    SRN VARCHAR(20),
+    stall_id INT,
+    item_name VARCHAR(100),
+    timestamp DATETIME DEFAULT CURRENT_TIMESTAMP,
+    quantity INT,
+    FOREIGN KEY (SRN) REFERENCES Participants(SRN),
+    FOREIGN KEY (stall_id, item_name) REFERENCES Stall_items(stall_id, item_name)
+);

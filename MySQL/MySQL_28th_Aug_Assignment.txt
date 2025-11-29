@@ -1,0 +1,14 @@
+Part A: Table creation, Constraints, and Basic Operations
+
+Create the following tables with appropriate data types and constraints:
+
+Department (DeptID - Primary key, DeptName - Unique, Location - NOT NULL)
+Employee(EmpID - Primary key, EmpName - Not NULL, Salary - Check(Salary > 0), DeptID - Foreign Key)
+
+Insert at least 5 records into each table.
+
+Perform the following operations:
+a. Update the salary of an employee.
+b. Change the department of an employee.
+c. Add a new colum Designation in employee table.
+d. Delete one employee record.

@@ -1,0 +1,53 @@
+show databases;
+create database companydb;
+use companydb;
+create table department (dept_id int primary key, dept_name varchar(50) unique, location varchar(50) not null);
+desc department;
+create table employee(emp_id int primary key, emp_name varchar(50) not null, salary int, dept_id int, check(salary > 0), foreign key(dept_id) references department(dept_id))
+exit
+;
+create table employee(emp_id int primary key, emp_name varchar(50) not null, salary int, dept_id int, check(salary > 0), foreign key(dept_id) references department(dept_id)) exit;
+create table employee(
+emp_id int primary key,
+emp_name varchar(50) not null,
+salary int,
+dept_id int,
+check(salary > 0),
+foreign key (dept_id) references department(dept_id)
+);
+create table employee( emp_id int primary key, emp_name varchar(50) not null, salary int, dept_id int, check(salary > 0), foreign key (dept_id) references department(dept_id) );
+desc department
+;
+desc employee;
+insert into department values
+(1, 'dept_a', 'floor 1'),
+(2, 'dept_b', 'floor 2'),
+(3, 'dept_c', 'floor 3'),
+(4, 'dept_d', 'floor 4'),
+(5, 'dept_e', 'floor 5');
+insert into department values (1, 'dept_a', 'floor 1'), (2, 'dept_b', 'floor 2'), (3, 'dept_c', 'floor 3'), (4, 'dept_d', 'floor 4'), (5, 'dept_e', 'floor 5');
+select * from department;
+insert into employee values
+(1, 'employee a', 1000, 1);
+insert into employee values (1, 'employee a', 1000, 1);
+select * from employee
+;
+insert into employee values (2, 'employee b', -1000, 1);
+insert into employee values (2, 'employee b', 2000, 1);
+insert into employee values (3, 'employee c', 3000, 2);
+insert into employee values (4, 'employee d', 4000, 3);
+insert into employee values (5, 'employee e', 5000, 4);
+
+update employee set salary=10000 where emp_id = 1;
+select * from employee;
+update employee set salary=20000 where emp_id = 2;
+update employee set salary=30000 where emp_id = 3;
+update employee set salary=40000 where emp_id = 4;
+update employee set salary=50000 where emp_id = 5;
+update employee set salary=50000 where emp_id = 6;
+update employee set dept_id=2 where emp_id = 2;
+alter table employee modify designation varchar(50);
+alter table employee insert column designation varchar(50);
+desc employee
+;
+\! clear;

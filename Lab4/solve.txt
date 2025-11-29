@@ -1,0 +1,916 @@
+mysql> SELECT * FROM registration WHERE event_id='E1' AND SRN LIKE 'P100%';
++----------+-------+-----------------+
+| event_id | SRN   | registration_id |
++----------+-------+-----------------+
+| E1       | P1001 | R1              |
+| E1       | P1002 | R2              |
+| E1       | P1003 | R3              |
+| E1       | P1004 | R4              |
+| E1       | P1005 | R5              |
+| E1       | P1006 | R1              |
+| E1       | P1008 | R5              |
++----------+-------+-----------------+
+7 rows in set (0.006 sec)
+
+mysql> DELETE FROM registration
+    -> WHERE event_id='E1' AND SRN LIKE 'P100%';
+Query OK, 7 rows affected (0.004 sec)
+
+mysql> SELECT * FROM registration WHERE event_id='E1' AND SRN LIKE 'P100%';
+Empty set (0.002 sec)
+
+mysql> 
+
+mysql> DESC purchased;
++-----------+-------------+------+-----+---------+-------+
+| Field     | Type        | Null | Key | Default | Extra |
++-----------+-------------+------+-----+---------+-------+
+| SRN       | varchar(10) | NO   | PRI | NULL    |       |
+| stall_id  | varchar(5)  | NO   | PRI | NULL    |       |
+| item_name | varchar(25) | NO   | PRI | NULL    |       |
+| timestamp | timestamp   | NO   | PRI | NULL    |       |
+| quantity  | int         | YES  |     | NULL    |       |
++-----------+-------------+------+-----+---------+-------+
+5 rows in set (0.009 sec)
+
+mysql> SELECT * FROM purchased;
++-------+----------+---------------------------+---------------------+----------+
+| SRN   | stall_id | item_name                 | timestamp           | quantity |
++-------+----------+---------------------------+---------------------+----------+
+| P1001 | S1       | Mushroom Risotto          | 2023-04-15 13:00:05 |        3 |
+| P1001 | S1       | Veggie Wrap               | 2023-04-15 12:00:00 |        2 |
+| P1001 | S5       | Classic Caesar Salad      | 2022-04-17 10:10:00 |        2 |
+| P1001 | S5       | Veggie Wrap               | 2022-04-17 10:10:00 |        3 |
+| P1002 | S1       | Caprese Salad             | 2023-04-16 13:33:00 |        3 |
+| P1002 | S1       | Classic Caesar Salad      | 2023-04-16 13:33:00 |        3 |
+| P1002 | S9       | Margherita Pizza          | 2023-04-16 12:30:00 |        1 |
+| P1002 | S9       | Vegetable Stir-Fry        | 2023-04-16 17:19:00 |        5 |
+| P1003 | S7       | Fish Tacos                | 2022-04-19 11:25:00 |        2 |
+| P1003 | S7       | Veggie Wrap               | 2022-04-19 14:00:00 |        1 |
+| P1003 | S8       | Fish Tacos                | 2022-04-19 12:25:00 |        1 |
+| P1003 | S8       | Shrimp Scampi             | 2022-04-19 12:25:00 |        2 |
+| P1004 | S7       | Margherita Pizza          | 2022-04-19 11:00:00 |        2 |
+| P1004 | S7       | Veggie Wrap               | 2022-04-19 11:00:00 |        4 |
+| P1005 | S2       | Fish Tacos                | 2023-04-16 10:30:00 |        4 |
+| P1005 | S3       | Chicken Noodle Soup       | 2023-04-16 11:05:00 |        2 |
+| P1005 | S3       | Fish Tacos                | 2023-04-16 12:15:00 |        5 |
+| P1005 | S4       | BBQ Chicken Sandwich      | 2022-04-17 13:20:00 |        2 |
+| P1005 | S4       | Chicken Noodle Soup       | 2022-04-17 13:20:00 |        1 |
+| P1005 | S4       | Fish Tacos                | 2022-04-17 12:50:00 |        3 |
+| P1005 | S4       | Grilled Steak             | 2022-04-17 14:30:00 |        2 |
+| P1005 | S4       | Shrimp Scampi             | 2022-04-17 14:30:00 |        1 |
+| P1005 | S9       | Mutton Stroganoff         | 2023-04-16 13:35:00 |        1 |
+| P1006 | S1       | Margherita Pizza          | 2023-04-16 14:50:00 |        1 |
+| P1006 | S2       | Fish Tacos                | 2023-04-16 15:55:00 |        1 |
+| P1006 | S9       | Vegetable Stir-Fry        | 2023-04-16 10:45:00 |        2 |
+| P1008 | S4       | BBQ Chicken Sandwich      | 2022-04-17 15:10:00 |        1 |
+| P1008 | S5       | Mushroom Risotto          | 2022-04-17 15:00:00 |        3 |
+| P1008 | S5       | Vegetable Pad Thai        | 2022-04-17 15:00:00 |        1 |
+| P1008 | S6       | Fish Tacos                | 2022-04-17 10:45:00 |        3 |
+| P1008 | S6       | Grilled Steak             | 2022-04-17 10:45:00 |        2 |
+| P1010 | S4       | Chicken Noodle Soup       | 2022-04-17 13:05:00 |        3 |
+| P1010 | S5       | Mushroom Risotto          | 2022-04-17 17:15:00 |        1 |
+| P1010 | S6       | Shrimp Scampi             | 2022-04-17 17:20:00 |        2 |
+| P1010 | S9       | Mutton Stroganoff         | 2023-04-16 13:10:00 |        1 |
+| P1010 | S9       | Spinach and Feta Omelette | 2023-04-16 13:10:00 |        1 |
+| P1017 | S1       | Classic Caesar Salad      | 2023-04-16 10:05:00 |        3 |
+| P1017 | S1       | Spinach and Feta Omelette | 2023-04-16 10:05:00 |        2 |
+| P1017 | S2       | Fish Tacos                | 2023-04-16 16:00:00 |        5 |
+| P1017 | S3       | Chicken Noodle Soup       | 2023-04-16 12:25:00 |        3 |
+| P1017 | S3       | Vegetable Stir-Fry        | 2023-04-16 12:25:00 |        4 |
+| P1017 | S9       | Bacon-Wrapped Shrimp      | 2023-04-16 17:30:00 |        2 |
+| P1024 | S4       | Chicken Noodle Soup       | 2022-04-17 13:15:00 |        1 |
+| P1024 | S5       | Vegetable Pad Thai        | 2022-04-17 15:00:00 |        2 |
+| P1024 | S6       | Grilled Steak             | 2022-04-17 11:05:00 |        2 |
+| P1024 | S6       | Shrimp Scampi             | 2022-04-17 11:05:00 |        3 |
++-------+----------+---------------------------+---------------------+----------+
+46 rows in set (0.002 sec)
+
+mysql> INSERT INTO purchased (SRN, stall_id, item_name, `timestamp`, quantity)
+    -> VALUES ('P1017', 'S6', 'Fish Tacos', '2025-07-10 14:00:00', 3);
+Query OK, 1 row affected (0.018 sec)
+
+mysql> SELECT * FROM purchased
+    -> WHERE SRN='P1017' AND item_name='Fish Tacos' AND stall_id='S6';
++-------+----------+------------+---------------------+----------+
+| SRN   | stall_id | item_name  | timestamp           | quantity |
++-------+----------+------------+---------------------+----------+
+| P1017 | S6       | Fish Tacos | 2025-07-10 14:00:00 |        3 |
++-------+----------+------------+---------------------+----------+
+1 row in set (0.005 sec)
+
+
+mysql> DESC registration;
++-----------------+-------------+------+-----+---------+-------+
+| Field           | Type        | Null | Key | Default | Extra |
++-----------------+-------------+------+-----+---------+-------+
+| event_id        | varchar(5)  | NO   | PRI | NULL    |       |
+| SRN             | varchar(10) | NO   | PRI | NULL    |       |
+| registration_id | varchar(5)  | NO   |     | NULL    |       |
++-----------------+-------------+------+-----+---------+-------+
+3 rows in set (0.046 sec)
+
+mysql> (
+    ->   SELECT SRN FROM registration WHERE event_id='E2'
+    ->   EXCEPT
+    ->   SELECT SRN FROM registration WHERE event_id='E5'
+    -> )
+    -> UNION
+    -> (
+    ->   SELECT SRN FROM registration WHERE event_id='E5'
+    ->   EXCEPT
+    ->   SELECT SRN FROM registration WHERE event_id='E2'
+    -> );
++-------+
+| SRN   |
++-------+
+| P1006 |
+| P1007 |
+| P1008 |
+| P1009 |
+| P1010 |
+| P1004 |
+| P1005 |
+| P1021 |
+| P1022 |
+| P1023 |
+| P1024 |
+| P1025 |
++-------+
+12 rows in set (0.018 sec)
+
+mysql> SELECT * FROM registration;
++----------+-------+-----------------+
+| event_id | SRN   | registration_id |
++----------+-------+-----------------+
+| E1       | P1017 | R2              |
+| E1       | P1022 | R3              |
+| E1       | P1025 | R4              |
+| E10      | P1001 | R49             |
+| E10      | P1005 | R50             |
+| E10      | P1021 | R46             |
+| E10      | P1022 | R47             |
+| E10      | P1023 | R48             |
+| E10      | P1024 | R49             |
+| E10      | P1025 | R50             |
+| E11      | P1001 | R51             |
+| E11      | P1002 | R52             |
+| E11      | P1003 | R53             |
+| E11      | P1004 | R54             |
+| E11      | P1005 | R55             |
+| E11      | P1021 | R56             |
+| E11      | P1022 | R57             |
+| E11      | P1023 | R58             |
+| E11      | P1024 | R59             |
+| E11      | P1025 | R60             |
+| E12      | P1006 | R56             |
+| E12      | P1007 | R57             |
+| E12      | P1008 | R58             |
+| E12      | P1009 | R59             |
+| E12      | P1010 | R60             |
+| E13      | P1011 | R61             |
+| E13      | P1012 | R62             |
+| E13      | P1013 | R63             |
+| E13      | P1014 | R64             |
+| E13      | P1015 | R65             |
+| E14      | P1016 | R66             |
+| E14      | P1017 | R67             |
+| E14      | P1018 | R68             |
+| E14      | P1019 | R69             |
+| E14      | P1020 | R70             |
+| E15      | P1021 | R71             |
+| E15      | P1022 | R72             |
+| E15      | P1023 | R73             |
+| E15      | P1024 | R74             |
+| E15      | P1025 | R75             |
+| E16      | P1001 | R76             |
+| E16      | P1002 | R77             |
+| E16      | P1003 | R78             |
+| E16      | P1004 | R79             |
+| E16      | P1005 | R80             |
+| E16      | P1021 | R71             |
+| E16      | P1022 | R72             |
+| E16      | P1023 | R73             |
+| E16      | P1024 | R74             |
+| E16      | P1025 | R75             |
+| E17      | P1006 | R81             |
+| E17      | P1007 | R82             |
+| E17      | P1008 | R83             |
+| E17      | P1009 | R84             |
+| E17      | P1010 | R85             |
+| E17      | P1011 | R86             |
+| E17      | P1012 | R87             |
+| E17      | P1013 | R88             |
+| E17      | P1021 | R89             |
+| E17      | P1023 | R90             |
+| E17      | P1025 | R91             |
+| E18      | P1011 | R86             |
+| E18      | P1012 | R87             |
+| E18      | P1013 | R88             |
+| E18      | P1014 | R89             |
+| E18      | P1015 | R90             |
+| E19      | P1016 | R91             |
+| E19      | P1017 | R92             |
+| E19      | P1018 | R93             |
+| E19      | P1019 | R94             |
+| E19      | P1020 | R95             |
+| E2       | P1006 | R6              |
+| E2       | P1007 | R7              |
+| E2       | P1008 | R8              |
+| E2       | P1009 | R9              |
+| E2       | P1010 | R10             |
+| E20      | P1001 | R98             |
+| E20      | P1004 | R99             |
+| E20      | P1005 | R100            |
+| E20      | P1021 | R96             |
+| E20      | P1022 | R97             |
+| E20      | P1023 | R98             |
+| E20      | P1024 | R99             |
+| E20      | P1025 | R100            |
+| E21      | P1001 | R101            |
+| E21      | P1002 | R102            |
+| E21      | P1003 | R103            |
+| E21      | P1004 | R104            |
+| E21      | P1005 | R105            |
+| E22      | P1006 | R106            |
+| E22      | P1007 | R107            |
+| E22      | P1008 | R108            |
+| E22      | P1009 | R109            |
+| E22      | P1010 | R110            |
+| E22      | P1020 | R108            |
+| E22      | P1022 | R109            |
+| E22      | P1025 | R110            |
+| E23      | P1001 | R101            |
+| E23      | P1002 | R102            |
+| E23      | P1003 | R103            |
+| E23      | P1004 | R104            |
+| E23      | P1005 | R105            |
+| E23      | P1011 | R111            |
+| E23      | P1012 | R112            |
+| E23      | P1013 | R113            |
+| E23      | P1014 | R114            |
+| E23      | P1015 | R115            |
+| E24      | P1016 | R116            |
+| E24      | P1017 | R117            |
+| E24      | P1018 | R118            |
+| E24      | P1019 | R119            |
+| E24      | P1020 | R120            |
+| E25      | P1021 | R121            |
+| E25      | P1022 | R122            |
+| E25      | P1023 | R123            |
+| E25      | P1024 | R124            |
+| E25      | P1025 | R125            |
+| E26      | P1001 | R126            |
+| E26      | P1002 | R127            |
+| E26      | P1003 | R128            |
+| E26      | P1004 | R129            |
+| E26      | P1005 | R130            |
+| E27      | P1006 | R131            |
+| E27      | P1007 | R132            |
+| E27      | P1008 | R133            |
+| E27      | P1009 | R134            |
+| E27      | P1010 | R135            |
+| E29      | P1016 | R141            |
+| E29      | P1017 | R142            |
+| E29      | P1018 | R143            |
+| E29      | P1019 | R144            |
+| E29      | P1020 | R145            |
+| E3       | P1001 | R11             |
+| E3       | P1002 | R12             |
+| E3       | P1011 | R11             |
+| E3       | P1012 | R12             |
+| E3       | P1013 | R13             |
+| E3       | P1014 | R14             |
+| E3       | P1015 | R15             |
+| E3       | P1023 | R13             |
+| E3       | P1024 | R14             |
+| E3       | P1025 | R15             |
+| E30      | P1021 | R146            |
+| E30      | P1022 | R147            |
+| E30      | P1023 | R148            |
+| E30      | P1024 | R149            |
+| E30      | P1025 | R150            |
+| E31      | P1001 | R151            |
+| E31      | P1002 | R152            |
+| E31      | P1003 | R153            |
+| E31      | P1004 | R154            |
+| E31      | P1005 | R155            |
+| E32      | P1001 | R151            |
+| E32      | P1002 | R152            |
+| E32      | P1003 | R153            |
+| E32      | P1004 | R154            |
+| E32      | P1006 | R156            |
+| E32      | P1007 | R157            |
+| E32      | P1008 | R158            |
+| E32      | P1009 | R159            |
+| E32      | P1010 | R160            |
+| E32      | P1016 | R141            |
+| E32      | P1017 | R142            |
+| E32      | P1018 | R143            |
+| E32      | P1019 | R144            |
+| E32      | P1020 | R145            |
+| E4       | P1016 | R16             |
+| E4       | P1017 | R17             |
+| E4       | P1018 | R18             |
+| E4       | P1019 | R19             |
+| E4       | P1020 | R20             |
+| E5       | P1004 | R24             |
+| E5       | P1005 | R25             |
+| E5       | P1021 | R21             |
+| E5       | P1022 | R22             |
+| E5       | P1023 | R23             |
+| E5       | P1024 | R24             |
+| E5       | P1025 | R25             |
+| E6       | P1001 | R26             |
+| E6       | P1002 | R27             |
+| E6       | P1003 | R28             |
+| E6       | P1004 | R29             |
+| E6       | P1005 | R30             |
+| E7       | P1001 | R33             |
+| E7       | P1002 | R34             |
+| E7       | P1006 | R31             |
+| E7       | P1007 | R32             |
+| E7       | P1008 | R33             |
+| E7       | P1009 | R34             |
+| E7       | P1010 | R35             |
+| E7       | P1020 | R35             |
+| E8       | P1011 | R36             |
+| E8       | P1012 | R37             |
+| E8       | P1013 | R38             |
+| E8       | P1014 | R39             |
+| E8       | P1015 | R40             |
+| E9       | P1001 | R45             |
+| E9       | P1004 | R43             |
+| E9       | P1005 | R44             |
+| E9       | P1016 | R41             |
+| E9       | P1017 | R42             |
+| E9       | P1018 | R43             |
+| E9       | P1019 | R44             |
+| E9       | P1020 | R45             |
+| E9       | P1022 | R44             |
+| E9       | P1024 | R43             |
+| E9       | P1025 | R45             |
++----------+-------+-----------------+
+207 rows in set (0.002 sec)
+
+mysql> 
+
+mysql> DESC participant;
++------------+-----------------------+------+-----+---------+-------+
+| Field      | Type                  | Null | Key | Default | Extra |
++------------+-----------------------+------+-----+---------+-------+
+| SRN        | varchar(10)           | NO   | PRI | NULL    |       |
+| name       | varchar(25)           | NO   |     | NULL    |       |
+| department | varchar(20)           | YES  |     | NULL    |       |
+| semester   | int                   | YES  |     | NULL    |       |
+| gender     | enum('Male','Female') | YES  |     | NULL    |       |
++------------+-----------------------+------+-----+---------+-------+
+5 rows in set (0.027 sec)
+
+mysql> DESC visitor;
++--------+-----------------------+------+-----+---------+-------+
+| Field  | Type                  | Null | Key | Default | Extra |
++--------+-----------------------+------+-----+---------+-------+
+| SRN    | varchar(10)           | NO   | PRI | NULL    |       |
+| name   | varchar(25)           | NO   | PRI | NULL    |       |
+| age    | int                   | YES  |     | NULL    |       |
+| gender | enum('Male','Female') | YES  |     | NULL    |       |
++--------+-----------------------+------+-----+---------+-------+
+4 rows in set (0.011 sec)
+
+mysql> SELECT * FROM participant;
++-------+-------------------+------------------+----------+--------+
+| SRN   | name              | department       | semester | gender |
++-------+-------------------+------------------+----------+--------+
+| P1001 | John Smith        | Computer Science |        5 | Male   |
+| P1002 | Emily Johnson     | Electrical       |        6 | Female |
+| P1003 | Michael Williams  | Mechanical       |        4 | Male   |
+| P1004 | Sophia Brown      | Civil            |        7 | Female |
+| P1005 | Jacob Jones       | Chemical         |        5 | Male   |
+| P1006 | Olivia Davis      | Computer Science |        6 | Female |
+| P1007 | Ethan Miller      | Electrical       |        4 | Male   |
+| P1008 | Ava Wilson        | Mechanical       |        7 | Female |
+| P1009 | William Taylor    | Civil            |        5 | Male   |
+| P1010 | Emma Anderson     | Chemical         |        6 | Female |
+| P1011 | Liam Martinez     | Computer Science |        5 | Male   |
+| P1012 | Isabella Thompson | Electrical       |        6 | Female |
+| P1013 | James Harris      | Mechanical       |        4 | Male   |
+| P1014 | Mia Davis         | Civil            |        7 | Female |
+| P1015 | Benjamin Clark    | Chemical         |        5 | Male   |
+| P1016 | Charlotte Baker   | Computer Science |        6 | Female |
+| P1017 | Daniel Lopez      | Electrical       |        4 | Male   |
+| P1018 | Amelia Turner     | Mechanical       |        7 | Female |
+| P1019 | Henry Hill        | Civil            |        5 | Male   |
+| P1020 | Victoria Young    | Chemical         |        6 | Female |
+| P1021 | David Lee         | Computer Science |        5 | Male   |
+| P1022 | Sofia Green       | Electrical       |        6 | Female |
+| P1023 | Christopher Moore | Mechanical       |        4 | Male   |
+| P1024 | Scarlett Evans    | Civil            |        7 | Female |
+| P1025 | Andrew Martinez   | Chemical         |        5 | Male   |
++-------+-------------------+------------------+----------+--------+
+25 rows in set (0.033 sec)
+
+mysql> SELECT * FROM visitor;
++-------+-------------------+------+--------+
+| SRN   | name              | age  | gender |
++-------+-------------------+------+--------+
+| P1001 | David Wilson      |   35 | Male   |
+| P1001 | John Doe          |   25 | Male   |
+| P1001 | Michael Johnson   |   22 | Male   |
+| P1002 | Jane Smith        |   30 | Female |
+| P1003 | Andrew Thomas     |   26 | Male   |
+| P1003 | Daniel Taylor     |   23 | Male   |
+| P1014 | Emily Davis       |   28 | Female |
+| P1014 | Sophia Brown      |   27 | Female |
+| P1016 | Isabella Martinez |   31 | Female |
+| P1016 | Olivia Anderson   |   29 | Female |
++-------+-------------------+------+--------+
+10 rows in set (0.005 sec)
+
+mysql> SELECT p.SRN, p.name AS participant_name, GROUP_CONCAT(v.name ORDER BY v.name) AS visitor_names, COUNT(v.name) AS visitor_count
+    -> FROM participant p
+    -> LEFT JOIN visitor v ON p.SRN = v.SRN
+    -> GROUP BY p.SRN, p.name;
++-------+-------------------+---------------------------------------+---------------+
+| SRN   | participant_name  | visitor_names                         | visitor_count |
++-------+-------------------+---------------------------------------+---------------+
+| P1001 | John Smith        | David Wilson,John Doe,Michael Johnson |             3 |
+| P1002 | Emily Johnson     | Jane Smith                            |             1 |
+| P1003 | Michael Williams  | Andrew Thomas,Daniel Taylor           |             2 |
+| P1004 | Sophia Brown      | NULL                                  |             0 |
+| P1005 | Jacob Jones       | NULL                                  |             0 |
+| P1006 | Olivia Davis      | NULL                                  |             0 |
+| P1007 | Ethan Miller      | NULL                                  |             0 |
+| P1008 | Ava Wilson        | NULL                                  |             0 |
+| P1009 | William Taylor    | NULL                                  |             0 |
+| P1010 | Emma Anderson     | NULL                                  |             0 |
+| P1011 | Liam Martinez     | NULL                                  |             0 |
+| P1012 | Isabella Thompson | NULL                                  |             0 |
+| P1013 | James Harris      | NULL                                  |             0 |
+| P1014 | Mia Davis         | Emily Davis,Sophia Brown              |             2 |
+| P1015 | Benjamin Clark    | NULL                                  |             0 |
+| P1016 | Charlotte Baker   | Isabella Martinez,Olivia Anderson     |             2 |
+| P1017 | Daniel Lopez      | NULL                                  |             0 |
+| P1018 | Amelia Turner     | NULL                                  |             0 |
+| P1019 | Henry Hill        | NULL                                  |             0 |
+| P1020 | Victoria Young    | NULL                                  |             0 |
+| P1021 | David Lee         | NULL                                  |             0 |
+| P1022 | Sofia Green       | NULL                                  |             0 |
+| P1023 | Christopher Moore | NULL                                  |             0 |
+| P1024 | Scarlett Evans    | NULL                                  |             0 |
+| P1025 | Andrew Martinez   | NULL                                  |             0 |
++-------+-------------------+---------------------------------------+---------------+
+25 rows in set (0.002 sec)
+
+mysql> 
+
+mysql> DESC registration;
++-----------------+-------------+------+-----+---------+-------+
+| Field           | Type        | Null | Key | Default | Extra |
++-----------------+-------------+------+-----+---------+-------+
+| event_id        | varchar(5)  | NO   | PRI | NULL    |       |
+| SRN             | varchar(10) | NO   | PRI | NULL    |       |
+| registration_id | varchar(5)  | NO   |     | NULL    |       |
++-----------------+-------------+------+-----+---------+-------+
+3 rows in set (0.045 sec)
+
+mysql> DESC participant;
++------------+-----------------------+------+-----+---------+-------+
+| Field      | Type                  | Null | Key | Default | Extra |
++------------+-----------------------+------+-----+---------+-------+
+| SRN        | varchar(10)           | NO   | PRI | NULL    |       |
+| name       | varchar(25)           | NO   |     | NULL    |       |
+| department | varchar(20)           | YES  |     | NULL    |       |
+| semester   | int                   | YES  |     | NULL    |       |
+| gender     | enum('Male','Female') | YES  |     | NULL    |       |
++------------+-----------------------+------+-----+---------+-------+
+5 rows in set (0.007 sec)
+
+mysql> DESC event;
++------------+---------------+------+-----+---------+-------+
+| Field      | Type          | Null | Key | Default | Extra |
++------------+---------------+------+-----+---------+-------+
+| event_id   | varchar(5)    | NO   | PRI | NULL    |       |
+| event_name | varchar(25)   | NO   |     | NULL    |       |
+| building   | varchar(15)   | YES  |     | NULL    |       |
+| floor      | varchar(10)   | YES  |     | NULL    |       |
+| room_no    | int           | YES  |     | NULL    |       |
+| price      | decimal(10,2) | YES  |     | NULL    |       |
+| team_id    | varchar(5)    | YES  | MUL | NULL    |       |
++------------+---------------+------+-----+---------+-------+
+7 rows in set (0.003 sec)
+
+mysql> SELECT e.event_id, e.event_name
+    -> FROM event e
+    -> JOIN registration r ON e.event_id = r.event_id
+    -> JOIN participant p ON r.SRN = p.SRN
+    -> GROUP BY e.event_id, e.event_name
+    -> HAVING SUM(p.gender='Male') = SUM(p.gender='Female');
+Empty set (0.011 sec)
+
+mysql> SELECT * FROM event;
++----------+------------------------+----------------+-------+---------+--------+---------+
+| event_id | event_name             | building       | floor | room_no | price  | team_id |
++----------+------------------------+----------------+-------+---------+--------+---------+
+| E1       | Adventure Trek         | Outdoors       | 1     |     101 | 200.00 | T3      |
+| E10      | Music Concert          | Amphi%he@ter   | 2     |     202 | 120.00 | T6      |
+| E11      | Art Workshop           | M@in Building  | 1     |     101 | 150.00 | T6      |
+| E12      | Film Screening         | Theater        | 2     |     203 | 500.00 | T6      |
+| E13      | Traditional Dance wars | @udi%orium     | 1     |     102 | 850.00 | T8      |
+| E14      | Singing Contest        | M@in Building  | 2     |     203 | 500.00 | T8      |
+| E15      | Fashion Exhibition     | Sports Comp%ex | 1     |     103 | 120.00 | T8      |
+| E16      | Poetry Slam            | Amphi%he@ter   | 2     |     201 | 100.00 | T8      |
+| E17      | Quiz Competition       | @udi%orium     | 1     |     102 | 100.00 | T9      |
+| E18      | Tech Talk              | Seminar Hall   | 1     |     101 | 200.00 | T9      |
+| E19      | Web Design Contest     | @Computer%Lab% | 2     |     202 | 890.00 | T9      |
+| E2       | Paintball Tournament   | Sports Comp%ex | 2     |     201 | 150.00 | T3      |
+| E20      | Hackathon              | M@in Building  | 1     |     103 | 650.00 | T9      |
+| E21      | Stage Setup            | M@in Building  | 2     |     203 | 900.00 | T12     |
+| E22      | Sound and Lighting     | @udi%orium     | 1     |     102 | 250.00 | T12     |
+| E23      | Event Coordination     | Sports Comp%ex | 1     |     103 | 500.00 | T12     |
+| E24      | Volunteer Management   | M@in Building  | 3     |     303 | 600.00 | T12     |
+| E25      | Baking Competition     | Kitchen        | 1     |     101 | 850.00 | T14     |
+| E26      | Food Tasting           | Cafeteria      | 2     |     202 | 500.00 | T14     |
+| E27      | Cooking Workshop       | M@in Building  | 1     |     102 | 120.00 | T14     |
+| E29      | Short Film Screening   | Theater        | 1     |     103 | 400.00 | T15     |
+| E3       | Escape Room Challenge  | M@in Building  | 1     |     102 | 120.00 | T3      |
+| E30      | Literary Debate        | Seminar Hall   | 1     |     101 | 550.00 | T15     |
+| E31      | Writing Competition    | Library        | 2     |     202 | 950.00 | T15     |
+| E32      | Poetry Recitation      | Amphi%he@ter   | 1     |     102 | 100.00 | T15     |
+| E33      | AI Hackathon           | Seminar Hall   | 2     |     205 | 900.00 | T4      |
+| E4       | Photography Contest    | @udi%orium     | 2     |     202 | 850.00 | T4      |
+| E5       | Code Jam               | @Computer%Lab% | 1     |     101 | 100.00 | T4      |
+| E6       | Robot Wars             | Robotics Arena | 1     |     201 | 100.00 | T4      |
+| E7       | Tech Expo              | M@in Building  | 2     |     203 | 550.00 | T4      |
+| E8       | Gaming Tournament      | Sports Comp%ex | 1     |     103 | 800.00 | T4      |
+| E9       | Drama Play             | @udi%orium     | 1     |     102 | 100.00 | T6      |
++----------+------------------------+----------------+-------+---------+--------+---------+
+32 rows in set (0.004 sec)
+
+mysql> SELECT * FROM participant;
++-------+-------------------+------------------+----------+--------+
+| SRN   | name              | department       | semester | gender |
++-------+-------------------+------------------+----------+--------+
+| P1001 | John Smith        | Computer Science |        5 | Male   |
+| P1002 | Emily Johnson     | Electrical       |        6 | Female |
+| P1003 | Michael Williams  | Mechanical       |        4 | Male   |
+| P1004 | Sophia Brown      | Civil            |        7 | Female |
+| P1005 | Jacob Jones       | Chemical         |        5 | Male   |
+| P1006 | Olivia Davis      | Computer Science |        6 | Female |
+| P1007 | Ethan Miller      | Electrical       |        4 | Male   |
+| P1008 | Ava Wilson        | Mechanical       |        7 | Female |
+| P1009 | William Taylor    | Civil            |        5 | Male   |
+| P1010 | Emma Anderson     | Chemical         |        6 | Female |
+| P1011 | Liam Martinez     | Computer Science |        5 | Male   |
+| P1012 | Isabella Thompson | Electrical       |        6 | Female |
+| P1013 | James Harris      | Mechanical       |        4 | Male   |
+| P1014 | Mia Davis         | Civil            |        7 | Female |
+| P1015 | Benjamin Clark    | Chemical         |        5 | Male   |
+| P1016 | Charlotte Baker   | Computer Science |        6 | Female |
+| P1017 | Daniel Lopez      | Electrical       |        4 | Male   |
+| P1018 | Amelia Turner     | Mechanical       |        7 | Female |
+| P1019 | Henry Hill        | Civil            |        5 | Male   |
+| P1020 | Victoria Young    | Chemical         |        6 | Female |
+| P1021 | David Lee         | Computer Science |        5 | Male   |
+| P1022 | Sofia Green       | Electrical       |        6 | Female |
+| P1023 | Christopher Moore | Mechanical       |        4 | Male   |
+| P1024 | Scarlett Evans    | Civil            |        7 | Female |
+| P1025 | Andrew Martinez   | Chemical         |        5 | Male   |
++-------+-------------------+------------------+----------+--------+
+25 rows in set (0.001 sec)
+
+mysql> SELECT * FROM registration;
++----------+-------+-----------------+
+| event_id | SRN   | registration_id |
++----------+-------+-----------------+
+| E1       | P1017 | R2              |
+| E1       | P1022 | R3              |
+| E1       | P1025 | R4              |
+| E10      | P1001 | R49             |
+| E10      | P1005 | R50             |
+| E10      | P1021 | R46             |
+| E10      | P1022 | R47             |
+| E10      | P1023 | R48             |
+| E10      | P1024 | R49             |
+| E10      | P1025 | R50             |
+| E11      | P1001 | R51             |
+| E11      | P1002 | R52             |
+| E11      | P1003 | R53             |
+| E11      | P1004 | R54             |
+| E11      | P1005 | R55             |
+| E11      | P1021 | R56             |
+| E11      | P1022 | R57             |
+| E11      | P1023 | R58             |
+| E11      | P1024 | R59             |
+| E11      | P1025 | R60             |
+| E12      | P1006 | R56             |
+| E12      | P1007 | R57             |
+| E12      | P1008 | R58             |
+| E12      | P1009 | R59             |
+| E12      | P1010 | R60             |
+| E13      | P1011 | R61             |
+| E13      | P1012 | R62             |
+| E13      | P1013 | R63             |
+| E13      | P1014 | R64             |
+| E13      | P1015 | R65             |
+| E14      | P1016 | R66             |
+| E14      | P1017 | R67             |
+| E14      | P1018 | R68             |
+| E14      | P1019 | R69             |
+| E14      | P1020 | R70             |
+| E15      | P1021 | R71             |
+| E15      | P1022 | R72             |
+| E15      | P1023 | R73             |
+| E15      | P1024 | R74             |
+| E15      | P1025 | R75             |
+| E16      | P1001 | R76             |
+| E16      | P1002 | R77             |
+| E16      | P1003 | R78             |
+| E16      | P1004 | R79             |
+| E16      | P1005 | R80             |
+| E16      | P1021 | R71             |
+| E16      | P1022 | R72             |
+| E16      | P1023 | R73             |
+| E16      | P1024 | R74             |
+| E16      | P1025 | R75             |
+| E17      | P1006 | R81             |
+| E17      | P1007 | R82             |
+| E17      | P1008 | R83             |
+| E17      | P1009 | R84             |
+| E17      | P1010 | R85             |
+| E17      | P1011 | R86             |
+| E17      | P1012 | R87             |
+| E17      | P1013 | R88             |
+| E17      | P1021 | R89             |
+| E17      | P1023 | R90             |
+| E17      | P1025 | R91             |
+| E18      | P1011 | R86             |
+| E18      | P1012 | R87             |
+| E18      | P1013 | R88             |
+| E18      | P1014 | R89             |
+| E18      | P1015 | R90             |
+| E19      | P1016 | R91             |
+| E19      | P1017 | R92             |
+| E19      | P1018 | R93             |
+| E19      | P1019 | R94             |
+| E19      | P1020 | R95             |
+| E2       | P1006 | R6              |
+| E2       | P1007 | R7              |
+| E2       | P1008 | R8              |
+| E2       | P1009 | R9              |
+| E2       | P1010 | R10             |
+| E20      | P1001 | R98             |
+| E20      | P1004 | R99             |
+| E20      | P1005 | R100            |
+| E20      | P1021 | R96             |
+| E20      | P1022 | R97             |
+| E20      | P1023 | R98             |
+| E20      | P1024 | R99             |
+| E20      | P1025 | R100            |
+| E21      | P1001 | R101            |
+| E21      | P1002 | R102            |
+| E21      | P1003 | R103            |
+| E21      | P1004 | R104            |
+| E21      | P1005 | R105            |
+| E22      | P1006 | R106            |
+| E22      | P1007 | R107            |
+| E22      | P1008 | R108            |
+| E22      | P1009 | R109            |
+| E22      | P1010 | R110            |
+| E22      | P1020 | R108            |
+| E22      | P1022 | R109            |
+| E22      | P1025 | R110            |
+| E23      | P1001 | R101            |
+| E23      | P1002 | R102            |
+| E23      | P1003 | R103            |
+| E23      | P1004 | R104            |
+| E23      | P1005 | R105            |
+| E23      | P1011 | R111            |
+| E23      | P1012 | R112            |
+| E23      | P1013 | R113            |
+| E23      | P1014 | R114            |
+| E23      | P1015 | R115            |
+| E24      | P1016 | R116            |
+| E24      | P1017 | R117            |
+| E24      | P1018 | R118            |
+| E24      | P1019 | R119            |
+| E24      | P1020 | R120            |
+| E25      | P1021 | R121            |
+| E25      | P1022 | R122            |
+| E25      | P1023 | R123            |
+| E25      | P1024 | R124            |
+| E25      | P1025 | R125            |
+| E26      | P1001 | R126            |
+| E26      | P1002 | R127            |
+| E26      | P1003 | R128            |
+| E26      | P1004 | R129            |
+| E26      | P1005 | R130            |
+| E27      | P1006 | R131            |
+| E27      | P1007 | R132            |
+| E27      | P1008 | R133            |
+| E27      | P1009 | R134            |
+| E27      | P1010 | R135            |
+| E29      | P1016 | R141            |
+| E29      | P1017 | R142            |
+| E29      | P1018 | R143            |
+| E29      | P1019 | R144            |
+| E29      | P1020 | R145            |
+| E3       | P1001 | R11             |
+| E3       | P1002 | R12             |
+| E3       | P1011 | R11             |
+| E3       | P1012 | R12             |
+| E3       | P1013 | R13             |
+| E3       | P1014 | R14             |
+| E3       | P1015 | R15             |
+| E3       | P1023 | R13             |
+| E3       | P1024 | R14             |
+| E3       | P1025 | R15             |
+| E30      | P1021 | R146            |
+| E30      | P1022 | R147            |
+| E30      | P1023 | R148            |
+| E30      | P1024 | R149            |
+| E30      | P1025 | R150            |
+| E31      | P1001 | R151            |
+| E31      | P1002 | R152            |
+| E31      | P1003 | R153            |
+| E31      | P1004 | R154            |
+| E31      | P1005 | R155            |
+| E32      | P1001 | R151            |
+| E32      | P1002 | R152            |
+| E32      | P1003 | R153            |
+| E32      | P1004 | R154            |
+| E32      | P1006 | R156            |
+| E32      | P1007 | R157            |
+| E32      | P1008 | R158            |
+| E32      | P1009 | R159            |
+| E32      | P1010 | R160            |
+| E32      | P1016 | R141            |
+| E32      | P1017 | R142            |
+| E32      | P1018 | R143            |
+| E32      | P1019 | R144            |
+| E32      | P1020 | R145            |
+| E4       | P1016 | R16             |
+| E4       | P1017 | R17             |
+| E4       | P1018 | R18             |
+| E4       | P1019 | R19             |
+| E4       | P1020 | R20             |
+| E5       | P1004 | R24             |
+| E5       | P1005 | R25             |
+| E5       | P1021 | R21             |
+| E5       | P1022 | R22             |
+| E5       | P1023 | R23             |
+| E5       | P1024 | R24             |
+| E5       | P1025 | R25             |
+| E6       | P1001 | R26             |
+| E6       | P1002 | R27             |
+| E6       | P1003 | R28             |
+| E6       | P1004 | R29             |
+| E6       | P1005 | R30             |
+| E7       | P1001 | R33             |
+| E7       | P1002 | R34             |
+| E7       | P1006 | R31             |
+| E7       | P1007 | R32             |
+| E7       | P1008 | R33             |
+| E7       | P1009 | R34             |
+| E7       | P1010 | R35             |
+| E7       | P1020 | R35             |
+| E8       | P1011 | R36             |
+| E8       | P1012 | R37             |
+| E8       | P1013 | R38             |
+| E8       | P1014 | R39             |
+| E8       | P1015 | R40             |
+| E9       | P1001 | R45             |
+| E9       | P1004 | R43             |
+| E9       | P1005 | R44             |
+| E9       | P1016 | R41             |
+| E9       | P1017 | R42             |
+| E9       | P1018 | R43             |
+| E9       | P1019 | R44             |
+| E9       | P1020 | R45             |
+| E9       | P1022 | R44             |
+| E9       | P1024 | R43             |
+| E9       | P1025 | R45             |
++----------+-------+-----------------+
+207 rows in set (0.001 sec)
+
+mysql> 
+
+mysql> SELECT e.event_name,
+    ->        CASE WHEN f.year > 2047 THEN 1 ELSE 0 END AS After_Golden_Jubilee
+    -> FROM event e
+    -> JOIN team t   ON e.team_id = t.team_id
+    -> JOIN fest f   ON t.fest_id = f.fest_id;
++------------------------+----------------------+
+| event_name             | After_Golden_Jubilee |
++------------------------+----------------------+
+| Adventure Trek         |                    0 |
+| Paintball Tournament   |                    0 |
+| Escape Room Challenge  |                    0 |
+| AI Hackathon           |                    0 |
+| Photography Contest    |                    0 |
+| Code Jam               |                    0 |
+| Robot Wars             |                    0 |
+| Tech Expo              |                    0 |
+| Gaming Tournament      |                    0 |
+| Music Concert          |                    0 |
+| Art Workshop           |                    0 |
+| Film Screening         |                    0 |
+| Drama Play             |                    0 |
+| Traditional Dance wars |                    0 |
+| Singing Contest        |                    0 |
+| Fashion Exhibition     |                    0 |
+| Poetry Slam            |                    0 |
+| Quiz Competition       |                    0 |
+| Tech Talk              |                    0 |
+| Web Design Contest     |                    0 |
+| Hackathon              |                    0 |
+| Stage Setup            |                    0 |
+| Sound and Lighting     |                    0 |
+| Event Coordination     |                    0 |
+| Volunteer Management   |                    0 |
+| Baking Competition     |                    0 |
+| Food Tasting           |                    0 |
+| Cooking Workshop       |                    0 |
+| Short Film Screening   |                    0 |
+| Literary Debate        |                    0 |
+| Writing Competition    |                    0 |
+| Poetry Recitation      |                    0 |
++------------------------+----------------------+
+32 rows in set (0.007 sec)
+
+mysql> DESC fest;
++-------------+-------------+------+-----+---------+-------+
+| Field       | Type        | Null | Key | Default | Extra |
++-------------+-------------+------+-----+---------+-------+
+| fest_id     | varchar(5)  | NO   | PRI | NULL    |       |
+| fest_name   | varchar(25) | NO   | UNI | NULL    |       |
+| year        | year        | YES  |     | NULL    |       |
+| head_teamID | varchar(5)  | YES  | UNI | NULL    |       |
++-------------+-------------+------+-----+---------+-------+
+4 rows in set (0.015 sec)
+
+mysql> DESC event;
++------------+---------------+------+-----+---------+-------+
+| Field      | Type          | Null | Key | Default | Extra |
++------------+---------------+------+-----+---------+-------+
+| event_id   | varchar(5)    | NO   | PRI | NULL    |       |
+| event_name | varchar(25)   | NO   |     | NULL    |       |
+| building   | varchar(15)   | YES  |     | NULL    |       |
+| floor      | varchar(10)   | YES  |     | NULL    |       |
+| room_no    | int           | YES  |     | NULL    |       |
+| price      | decimal(10,2) | YES  |     | NULL    |       |
+| team_id    | varchar(5)    | YES  | MUL | NULL    |       |
++------------+---------------+------+-----+---------+-------+
+7 rows in set (0.004 sec)
+
+mysql> SELECT * FROM fest;
++---------+------------+------+-------------+
+| fest_id | fest_name  | year | head_teamID |
++---------+------------+------+-------------+
+| F101    | Atmatrisha | 2023 | T1          |
+| F102    | Samarpana  | 2022 | T5          |
+| F201    | Graduation | 2022 | T10         |
+| F202    | Annual day | 2021 | T13         |
++---------+------------+------+-------------+
+4 rows in set (0.002 sec)
+
+mysql> SELECT * FROM event;
++----------+------------------------+----------------+-------+---------+--------+---------+
+| event_id | event_name             | building       | floor | room_no | price  | team_id |
++----------+------------------------+----------------+-------+---------+--------+---------+
+| E1       | Adventure Trek         | Outdoors       | 1     |     101 | 200.00 | T3      |
+| E10      | Music Concert          | Amphi%he@ter   | 2     |     202 | 120.00 | T6      |
+| E11      | Art Workshop           | M@in Building  | 1     |     101 | 150.00 | T6      |
+| E12      | Film Screening         | Theater        | 2     |     203 | 500.00 | T6      |
+| E13      | Traditional Dance wars | @udi%orium     | 1     |     102 | 850.00 | T8      |
+| E14      | Singing Contest        | M@in Building  | 2     |     203 | 500.00 | T8      |
+| E15      | Fashion Exhibition     | Sports Comp%ex | 1     |     103 | 120.00 | T8      |
+| E16      | Poetry Slam            | Amphi%he@ter   | 2     |     201 | 100.00 | T8      |
+| E17      | Quiz Competition       | @udi%orium     | 1     |     102 | 100.00 | T9      |
+| E18      | Tech Talk              | Seminar Hall   | 1     |     101 | 200.00 | T9      |
+| E19      | Web Design Contest     | @Computer%Lab% | 2     |     202 | 890.00 | T9      |
+| E2       | Paintball Tournament   | Sports Comp%ex | 2     |     201 | 150.00 | T3      |
+| E20      | Hackathon              | M@in Building  | 1     |     103 | 650.00 | T9      |
+| E21      | Stage Setup            | M@in Building  | 2     |     203 | 900.00 | T12     |
+| E22      | Sound and Lighting     | @udi%orium     | 1     |     102 | 250.00 | T12     |
+| E23      | Event Coordination     | Sports Comp%ex | 1     |     103 | 500.00 | T12     |
+| E24      | Volunteer Management   | M@in Building  | 3     |     303 | 600.00 | T12     |
+| E25      | Baking Competition     | Kitchen        | 1     |     101 | 850.00 | T14     |
+| E26      | Food Tasting           | Cafeteria      | 2     |     202 | 500.00 | T14     |
+| E27      | Cooking Workshop       | M@in Building  | 1     |     102 | 120.00 | T14     |
+| E29      | Short Film Screening   | Theater        | 1     |     103 | 400.00 | T15     |
+| E3       | Escape Room Challenge  | M@in Building  | 1     |     102 | 120.00 | T3      |
+| E30      | Literary Debate        | Seminar Hall   | 1     |     101 | 550.00 | T15     |
+| E31      | Writing Competition    | Library        | 2     |     202 | 950.00 | T15     |
+| E32      | Poetry Recitation      | Amphi%he@ter   | 1     |     102 | 100.00 | T15     |
+| E33      | AI Hackathon           | Seminar Hall   | 2     |     205 | 900.00 | T4      |
+| E4       | Photography Contest    | @udi%orium     | 2     |     202 | 850.00 | T4      |
+| E5       | Code Jam               | @Computer%Lab% | 1     |     101 | 100.00 | T4      |
+| E6       | Robot Wars             | Robotics Arena | 1     |     201 | 100.00 | T4      |
+| E7       | Tech Expo              | M@in Building  | 2     |     203 | 550.00 | T4      |
+| E8       | Gaming Tournament      | Sports Comp%ex | 1     |     103 | 800.00 | T4      |
+| E9       | Drama Play             | @udi%orium     | 1     |     102 | 100.00 | T6      |
++----------+------------------------+----------------+-------+---------+--------+---------+
+32 rows in set (0.002 sec)
+
+mysql> 

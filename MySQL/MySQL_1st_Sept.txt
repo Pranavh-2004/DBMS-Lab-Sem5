@@ -1,0 +1,77 @@
+mysql> CREATE DATABASE university;
+Query OK, 1 row affected (0.005 sec)
+
+mysql> SHOW DATABASES;
++--------------------+
+| Database           |
++--------------------+
+| college            |
+| fest_management    |
+| information_schema |
+| mysql              |
+| performance_schema |
+| sys                |
+| university         |
++--------------------+
+7 rows in set (0.014 sec)
+
+mysql> USE university;
+Database changed
+mysql> CREATE TABLE employees (
+    -> empid INT PRIMARY KEY,
+    -> emp_name VARCHAR(100) UNIQUE,
+    -> department ENUM('CSE', 'EEE', 'ECE'),
+    -> salary BIGINT,
+    -> city VARCHAR(100)
+    -> );
+Query OK, 0 rows affected (0.010 sec)
+
+mysql> DESC employees;
++------------+-------------------------+------+-----+---------+-------+
+| Field      | Type                    | Null | Key | Default | Extra |
++------------+-------------------------+------+-----+---------+-------+
+| empid      | int                     | NO   | PRI | NULL    |       |
+| emp_name   | varchar(100)            | YES  | UNI | NULL    |       |
+| department | enum('CSE','EEE','ECE') | YES  |     | NULL    |       |
+| salary     | bigint                  | YES  |     | NULL    |       |
+| city       | varchar(100)            | YES  |     | NULL    |       |
++------------+-------------------------+------+-----+---------+-------+
+5 rows in set (0.005 sec)
+
+mysql> INSERT INTO employees VALUES (
+    -> 1, 'anu', 'CSE', 100000, 'new york'),
+    -> (2, 'bob', 'EEE', 2000000, 'chicago'),
+    -> (3, 'david', 'CSE', 300000, 'new york'),
+    -> (4, 'frank', 'EEE', 300020, 'boston'),
+    -> (5, 'eva', 'ECE', 600000, 'chicago')
+    -> ;
+Query OK, 5 rows affected (0.010 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> DESC employees;
++------------+-------------------------+------+-----+---------+-------+
+| Field      | Type                    | Null | Key | Default | Extra |
++------------+-------------------------+------+-----+---------+-------+
+| empid      | int                     | NO   | PRI | NULL    |       |
+| emp_name   | varchar(100)            | YES  | UNI | NULL    |       |
+| department | enum('CSE','EEE','ECE') | YES  |     | NULL    |       |
+| salary     | bigint                  | YES  |     | NULL    |       |
+| city       | varchar(100)            | YES  |     | NULL    |       |
++------------+-------------------------+------+-----+---------+-------+
+5 rows in set (0.001 sec)
+
+mysql> SELECT department, count(*), emp_name from employees GROUP BY department;
+ERROR 1055 (42000): Expression #3 of SELECT list is not in GROUP BY clause and contains nonaggregated column 'university.employees.emp_name' which is not functionally dependent on columns in GROUP BY clause; this is incompatible with sql_mode=only_full_group_by
+mysql> SELECT department, count(*) from employees GROUP BY department;
++------------+----------+
+| department | count(*) |
++------------+----------+
+| CSE        |        2 |
+| EEE        |        2 |
+| ECE        |        1 |
++------------+----------+
+3 rows in set (0.002 sec)
+
+mysql> SELECT department, emp_name from employees GROUP BY department;
+ERROR 1055 (42000): Expression #2 of SELECT list is not in GROUP BY clause and contains nonaggregated column 'university.employees.emp_name' which is not functionally dependent on columns in GROUP BY clause; this is incompatible with sql_mode=only_full_group_by
+mysql> 

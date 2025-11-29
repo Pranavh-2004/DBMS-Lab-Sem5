@@ -1,0 +1,217 @@
+-- University Fest Management System
+-- Complete DDL Solution for Lab 3
+
+-- Create Database
+CREATE DATABASE University_Fest_DB;
+USE University_Fest_DB;
+
+-- ===================================
+-- TASK 1: CREATE TABLES WITH CONSTRAINTS
+-- ===================================
+
+-- 1. Create Fest table
+CREATE TABLE Fest (
+    Fest_ID VARCHAR(10) PRIMARY KEY,
+    Fest_Name VARCHAR(100) NOT NULL,
+    Year YEAR NOT NULL
+);
+
+-- 2. Create Team table
+CREATE TABLE Team (
+    Team_ID VARCHAR(10) PRIMARY KEY,
+    Team_Name VARCHAR(100) NOT NULL,
+    No_of_Members INT NOT NULL CHECK (No_of_Members > 0),
+    Team_Type ENUM('MNG', 'ORG') NOT NULL DEFAULT 'ORG',
+    Fest_ID VARCHAR(10) NOT NULL,
+    FOREIGN KEY (Fest_ID) REFERENCES Fest(Fest_ID) ON DELETE CASCADE
+);
+
+-- 3. Create Member table
+CREATE TABLE Member (
+    Member_ID VARCHAR(10) PRIMARY KEY,
+    Name VARCHAR(100) NOT NULL,
+    DOB DATE NOT NULL,
+    Age INT NOT NULL CHECK (Age > 0 AND Age < 100),
+    Team_ID VARCHAR(10) NOT NULL,
+    Reports_To VARCHAR(10),
+    FOREIGN KEY (Team_ID) REFERENCES Team(Team_ID) ON DELETE CASCADE,
+    FOREIGN KEY (Reports_To) REFERENCES Member(Member_ID) ON DELETE SET NULL
+);
+
+-- 4. Create Event table
+CREATE TABLE Event (
+    Event_ID VARCHAR(10) PRIMARY KEY,
+    Event_Name VARCHAR(100) NOT NULL,
+    Price DECIMAL(10,2) NOT NULL CHECK (Price <= 1500),
+    Team_ID VARCHAR(10) NOT NULL,
+    FOREIGN KEY (Team_ID) REFERENCES Team(Team_ID) ON DELETE CASCADE
+);
+
+-- 5. Create Venue table
+CREATE TABLE Venue (
+    Venue_ID VARCHAR(10) PRIMARY KEY,
+    Block VARCHAR(50) NOT NULL,
+    Floor INT NOT NULL,
+    Room_Number VARCHAR(20) NOT NULL
+);
+
+-- 6. Create Event_Conduction table (will be renamed later in Task 2)
+CREATE TABLE Event_Conduction (
+    Event_ID VARCHAR(10),
+    Venue_ID VARCHAR(10),
+    Date_of_Conduction DATE NOT NULL,
+    PRIMARY KEY (Event_ID, Venue_ID, Date_of_Conduction),
+    FOREIGN KEY (Event_ID) REFERENCES Event(Event_ID) ON DELETE CASCADE,
+    FOREIGN KEY (Venue_ID) REFERENCES Venue(Venue_ID) ON DELETE CASCADE
+);
+
+-- 7. Create Participant table
+CREATE TABLE Participant (
+    SRN VARCHAR(15) PRIMARY KEY,
+    Name VARCHAR(100) NOT NULL,
+    Gender ENUM('M', 'F', 'O') NOT NULL,
+    Department VARCHAR(100) NOT NULL,
+    Semester INT NOT NULL CHECK (Semester >= 1 AND Semester <= 8)
+);
+
+-- 8. Create Visitor table
+CREATE TABLE Visitor (
+    Visitor_ID VARCHAR(10) PRIMARY KEY,
+    Name VARCHAR(100) NOT NULL,
+    Gender ENUM('M', 'F', 'O') NOT NULL,
+    Age INT NOT NULL CHECK (Age > 0),
+    Associated_Participant VARCHAR(15) NOT NULL,
+    FOREIGN KEY (Associated_Participant) REFERENCES Participant(SRN) ON DELETE CASCADE
+);
+
+-- 9. Create Registration table
+CREATE TABLE Registration (
+    SRN VARCHAR(15),
+    Event_ID VARCHAR(10),
+    Registration_Number INT NOT NULL,
+    PRIMARY KEY (SRN, Event_ID),
+    FOREIGN KEY (SRN) REFERENCES Participant(SRN) ON DELETE CASCADE,
+    FOREIGN KEY (Event_ID) REFERENCES Event(Event_ID) ON DELETE CASCADE
+);
+
+-- 10. Create Stall table
+CREATE TABLE Stall (
+    Stall_ID VARCHAR(10) PRIMARY KEY,
+    Stall_Name VARCHAR(100) NOT NULL,
+    Fest_ID VARCHAR(10) NOT NULL,
+    FOREIGN KEY (Fest_ID) REFERENCES Fest(Fest_ID) ON DELETE CASCADE
+);
+
+-- 11. Create Item table
+CREATE TABLE Item (
+    Item_Name VARCHAR(100),
+    Stall_ID VARCHAR(10),
+    Type ENUM('Veg', 'Non-veg') NOT NULL,
+    Price DECIMAL(10,2) NOT NULL,
+    Quantity_Available INT NOT NULL CHECK (Quantity_Available >= 0),
+    PRIMARY KEY (Item_Name, Stall_ID),
+    FOREIGN KEY (Stall_ID) REFERENCES Stall(Stall_ID) ON DELETE CASCADE
+);
+
+-- 12. Create Purchase table
+CREATE TABLE Purchase (
+    Purchase_ID INT AUTO_INCREMENT PRIMARY KEY,
+    SRN VARCHAR(15) NOT NULL,
+    Item_Name VARCHAR(100) NOT NULL,
+    Stall_ID VARCHAR(10) NOT NULL,
+    Quantity_Purchased INT NOT NULL CHECK (Quantity_Purchased > 0),
+    Total_Amount DECIMAL(10,2) NOT NULL,
+    Purchase_Time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (SRN) REFERENCES Participant(SRN) ON DELETE CASCADE,
+    FOREIGN KEY (Item_Name, Stall_ID) REFERENCES Item(Item_Name, Stall_ID) ON DELETE CASCADE
+);
+
+-- ===================================
+-- TASK 2: TABLE MODIFICATIONS
+-- ===================================
+
+-- 1. Modify gender datatype and position in Participant table
+ALTER TABLE Participant 
+MODIFY COLUMN Gender ENUM('M', 'F', 'O') NOT NULL AFTER Name;
+
+-- Also modify Visitor table gender for consistency
+ALTER TABLE Visitor 
+MODIFY COLUMN Gender ENUM('M', 'F', 'O') NOT NULL AFTER Name;
+
+-- 2. Set default price to 50 and make it NOT NULL for Item table
+ALTER TABLE Item 
+MODIFY COLUMN Price DECIMAL(10,2) NOT NULL DEFAULT 50;
+
+-- 3. Add max_stocks constraint (max 150 units per item per stall)
+ALTER TABLE Item 
+ADD CONSTRAINT chk_max_stocks CHECK (Quantity_Available <= 150);
+
+-- 4. Rename Event_Conduction table to Event_Schedule
+RENAME TABLE Event_Conduction TO Event_Schedule;
+
+-- 5. Move Date_of_Conduction column to first position in Event_Schedule
+ALTER TABLE Event_Schedule 
+MODIFY COLUMN Date_of_Conduction DATE NOT NULL FIRST;
+
+-- ===================================
+-- VERIFICATION COMMANDS
+-- ===================================
+
+-- Show all tables
+SHOW TABLES;
+
+-- Describe key tables to verify structure
+DESC Fest;
+DESC Team;
+DESC Member;
+DESC Event;
+DESC Venue;
+DESC Event_Schedule;
+DESC Participant;
+DESC Visitor;
+DESC Registration;
+DESC Stall;
+DESC Item;
+DESC Purchase;
+
+-- ===================================
+-- SAMPLE DATA INSERTION (Optional - for testing)
+-- ===================================
+
+-- Insert sample data to test constraints
+INSERT INTO Fest VALUES ('F001', 'TechFest 2024', 2024);
+INSERT INTO Fest VALUES ('F002', 'CulturalFest 2024', 2024);
+
+INSERT INTO Team VALUES ('T001', 'Event Management', 5, 'MNG', 'F001');
+INSERT INTO Team VALUES ('T002', 'Technical Events', 8, 'ORG', 'F001');
+INSERT INTO Team VALUES ('T003', 'Cultural Events', 6, 'ORG', 'F002');
+
+INSERT INTO Venue VALUES ('V001', 'Block A', 2, 'A201');
+INSERT INTO Venue VALUES ('V002', 'Block B', 1, 'B101');
+
+INSERT INTO Event VALUES ('E001', 'Coding Contest', 100.00, 'T002');
+INSERT INTO Event VALUES ('E002', 'Dance Competition', 150.00, 'T003');
+
+INSERT INTO Event_Schedule VALUES ('2024-03-15', 'E001', 'V001');
+INSERT INTO Event_Schedule VALUES ('2024-03-16', 'E002', 'V002');
+
+INSERT INTO Member VALUES ('M001', 'John Doe', '2000-05-15', 24, 'T001', NULL);
+INSERT INTO Member VALUES ('M002', 'Jane Smith', '2001-08-22', 23, 'T001', 'M001');
+
+INSERT INTO Participant VALUES ('1MS21CS001', 'Alice Johnson', 'F', 'Computer Science', 6);
+INSERT INTO Participant VALUES ('1MS21CS002', 'Bob Williams', 'M', 'Information Science', 5);
+
+INSERT INTO Visitor VALUES ('V001', 'Mary Johnson', 'F', 45, '1MS21CS001');
+
+INSERT INTO Registration VALUES ('1MS21CS001', 'E001', 1001);
+INSERT INTO Registration VALUES ('1MS21CS002', 'E001', 1001); -- Same registration number for group event
+
+INSERT INTO Stall VALUES ('S001', 'Food Court', 'F001');
+INSERT INTO Stall VALUES ('S002', 'Snack Corner', 'F001');
+
+INSERT INTO Item VALUES ('Samosa', 'S001', 'Veg', 25.00, 100);
+INSERT INTO Item VALUES ('Chicken Burger', 'S001', 'Non-veg', 80.00, 50);
+INSERT INTO Item VALUES ('Coffee', 'S002', 'Veg', 30.00, 150);
+
+INSERT INTO Purchase VALUES (NULL, '1MS21CS001', 'Samosa', 'S001', 2, 50.00, DEFAULT);
+INSERT INTO Purchase VALUES (NULL, '1MS21CS002', 'Coffee', 'S002', 1, 30.00, DEFAULT);
